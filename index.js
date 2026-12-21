@@ -6,6 +6,9 @@ const LoginController = require("./Controllers/LoginControllers")
 const middlewaree = require("./middleware/TokenMiddleware")
 const Todocontrollers = require("./Controllers/TodoController")
 const otpverifycontroo = require("./Controllers/OtpVerifyController")
+const forgotpassword = require("./Controllers/forgotpasswordControllers")
+const resedpass = require("./Controllers/resedpasspord")
+
 
 let app = express()
 app.use(express.json())
@@ -18,6 +21,9 @@ app.post("/registration",RegistrationController)
 app.post("/otp/verify",otpverifycontroo)
 app.post("/login",   middlewaree, LoginController)
 app.post("/todo", Todocontrollers)
+app.post('/forgot/password/:email',forgotpassword )
+app.post('/resed/password/:token',resedpass )
+
 
 
 
