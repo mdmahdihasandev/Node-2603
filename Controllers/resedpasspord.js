@@ -32,7 +32,7 @@ let resedpass = async (req,res)=> {
 
     dataemail.save()
 
-    res.status(200).json({
+    res.status(201).json({
         success: true,
         message: "Done"
     })
