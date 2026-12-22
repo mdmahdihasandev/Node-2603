@@ -19,8 +19,8 @@ ConfigMongodb()
 
 app.post("/registration",RegistrationController)
 app.post("/otp/verify",otpverifycontroo)
-app.post("/login",   middlewaree, LoginController)
-app.post("/todo", Todocontrollers)
+app.post("/login",  LoginController)
+app.post("/create/todo", middlewaree , Todocontrollers)
 app.post('/forgot/password/:email',forgotpassword )
 app.post('/resed/password/:token',resedpass )
 

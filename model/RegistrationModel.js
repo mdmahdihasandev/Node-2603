@@ -32,8 +32,12 @@ let RegistrationSchema = new Schema({
     verify: {
         type: Boolean,
         default: false
+    },
+    role: {
+        type: String,
+        enum: ["admin", "viewers", "editor"],
+        default: "viewers"
     }
-
 
 })
 

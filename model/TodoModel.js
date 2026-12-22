@@ -10,8 +10,8 @@ let TodoSchema = new Schema({
 
     priority: {
         type: String,
-        enum: ["admin", "vieowere", "editor","public"],
-        default: "vieowere"
+        enum: ["hight", "low", "mediam","slow"],
+        default: "low"
     },
 
     date: {

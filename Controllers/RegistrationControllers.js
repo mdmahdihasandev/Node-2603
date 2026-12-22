@@ -19,7 +19,7 @@ let RegistrationController = async (req,res)=> {
 
 
 
-    let {name, email, password, confirmpassword, terms} = req.body
+    let {name, email, password, confirmpassword, terms, role} = req.body
 
     let error = {}
 
@@ -66,7 +66,8 @@ let RegistrationController = async (req,res)=> {
         email,
         password: passhash,
         terms,
-        otp
+        otp,
+        role
     })
 
    

@@ -33,6 +33,7 @@ let LoginController = async (req,res)=> {
     let accesstoken = jwt.sign({
         name: data.name,
         email: data.email,
+        role: data.role
     }, "rthdrth", {expiresIn: "10d"})
 
    

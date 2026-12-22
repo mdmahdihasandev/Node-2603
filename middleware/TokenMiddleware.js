@@ -12,7 +12,7 @@ let middlewaree =  (req,res,next)=> {
     let decode =  jwt.verify(token , "rthdrth")
 
 
-    if(!decode){
+    if(decode.role != "admin"){
        return res.status(400).json({
             success: false,
             message: "verify not"
@@ -20,6 +20,11 @@ let middlewaree =  (req,res,next)=> {
     }else{
         next()
     }
+
+    res.status(200).json({
+        success: true,
+        message: "verify done"
+    })
 
 
 
