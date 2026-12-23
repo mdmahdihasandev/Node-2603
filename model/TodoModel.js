@@ -20,7 +20,30 @@ let TodoSchema = new Schema({
 
     description: {
         type: String,
+    },
+
+    checklist: {
+        type: [{
+            subtask: String,
+            checkitem: {
+                type: Boolean,
+                default: false
+            }
+        }]
+    },
+
+    categoryy: {
+        type: Schema.Types.ObjectId,
+        ref: "Cate",
+        required: true
+    },
+
+    owner: {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
+
 })
 
 
