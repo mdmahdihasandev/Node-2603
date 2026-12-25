@@ -20,6 +20,7 @@ let multer = require('multer')
 const alltodocontro = require("./Controllers/AlltodoControllers")
 const tododeleted = require("./Controllers/TodoDelete")
 const todoupdated = require("./Controllers/TodoUpdate")
+const alllowtodo = require("./Controllers/AllLowTodo")
 
 
 const storage = multer.diskStorage({
@@ -46,7 +47,8 @@ app.post("/create/todo", middlewaree, upload.single("photo") , Todocontrollers)
 app.post('/category', middlewaree , CategoryContr)
 app.get('/alltodo', alltodocontro)
 app.delete('/delete/:id', tododeleted)
-app.post('/update/:id',todoupdated)
+app.post('/update/:id',upload.single("photo") ,todoupdated)
+app.post('/alllowtodo',alllowtodo)
 
 
 

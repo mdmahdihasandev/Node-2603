@@ -1,7 +1,7 @@
 let Todo = require('../model/TodoModel')
 let Todocontrollers = async (req,res)=> {
 
-    let {task, priority, date ,description,checklist, categoryy, owner} = req.body
+    let {task, priority, date ,description,checklist, categoryy, owner , images} = req.body
 
     let error = {}
 
@@ -36,7 +36,8 @@ let Todocontrollers = async (req,res)=> {
         date,
         checklist,
         categoryy,
-        owner
+        owner,
+        images: req.file.path
     })
 
     res.status(200).json({

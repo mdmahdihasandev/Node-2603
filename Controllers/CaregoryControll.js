@@ -1,7 +1,7 @@
 let Cate = require('../model/CategoryModel')
 let CategoryContr = async (req,res)=> {
 
-    let {catename,color,description, owner} = req.body
+    let {catename,color,description, owner, categoryy} = req.body
 
     let error = {}
 
@@ -26,7 +26,8 @@ let CategoryContr = async (req,res)=> {
         catename,
         color,
         description,
-        owner
+        owner,
+        categoryy
     })
 
     res.status(200).json({
