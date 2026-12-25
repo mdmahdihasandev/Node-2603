@@ -21,10 +21,7 @@ let middlewaree =  (req,res,next)=> {
         next()
     }
 
-    res.status(200).json({
-        success: true,
-        message: "verify done"
-    })
+   
 
 
     }

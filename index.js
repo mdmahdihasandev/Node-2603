@@ -16,6 +16,25 @@ app.use(express.json())
 
 ConfigMongodb()
 
+let multer = require('multer')
+const alltodocontro = require("./Controllers/AlltodoControllers")
+const tododeleted = require("./Controllers/TodoDelete")
+const todoupdated = require("./Controllers/TodoUpdate")
+
+
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, './uploads');
+    },
+
+    filename: function (req, file, cb) {
+        cb(null, Date.now() + '-' + file.originalname);
+    }
+});
+
+const upload = multer({ storage: storage });
+
+
 
 
 app.post("/registration",RegistrationController)
@@ -23,8 +42,11 @@ app.post("/otp/verify",otpverifycontroo)
 app.post("/login",  LoginController)
 app.post('/forgot/password/:email',forgotpassword )
 app.post('/resed/password/:token',resedpass )
-app.post("/create/todo", middlewaree , Todocontrollers)
+app.post("/create/todo", middlewaree, upload.single("photo") , Todocontrollers)
 app.post('/category', middlewaree , CategoryContr)
+app.get('/alltodo', alltodocontro)
+app.delete('/delete/:id', tododeleted)
+app.post('/update/:id',todoupdated)
 
 
 
